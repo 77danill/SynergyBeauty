@@ -1,0 +1,2223 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Синергия красоты — Салон премиум-класса в Москве</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #FFFFFF;
+            --gold: #D4AF37;
+            --gold-light: #E8D48B;
+            --gold-dark: #B8960C;
+            --text: #333333;
+            --text-light: #666666;
+            --bg: #F5F5F0;
+            --beige: #E8DCC4;
+            --beige-light: #F0EBE0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .header.scrolled {
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .header-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 11px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--gold);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-phone {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+
+        .header-phone:hover {
+            color: var(--gold);
+        }
+
+        .header-phone i {
+            color: var(--gold);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--text);
+            transition: all 0.3s;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #f8f4eb 0%, #efe8d8 50%, #e8dcc4 100%);
+            overflow: hidden;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: radial-gradient(circle at 20% 50%, var(--gold) 1px, transparent 1px),
+                              radial-gradient(circle at 80% 20%, var(--gold) 1px, transparent 1px),
+                              radial-gradient(circle at 40% 80%, var(--gold) 1px, transparent 1px);
+            background-size: 100px 100px, 150px 150px, 120px 120px;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 50%;
+        }
+
+        .hero-decoration-1 {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            right: -200px;
+        }
+
+        .hero-decoration-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .hero-decoration-3 {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 10%;
+            border-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--text);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero h1 strong {
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-address {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.5s both;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .hero-address i {
+            color: var(--gold);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid var(--gold);
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--gold);
+            font-size: 24px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTIONS GENERAL ===== */
+        section {
+            padding: 100px 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            font-weight: 400;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        .section-title .gold-line {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 20px auto 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--beige-light), var(--beige));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image-inner {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .about-image-inner i {
+            font-size: 80px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .about-image-inner p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--text-light);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            z-index: 1;
+        }
+
+        .about-content h3 {
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .about-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .about-info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: var(--bg);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .about-info-item:hover {
+            background: var(--beige-light);
+            transform: translateX(5px);
+        }
+
+        .about-info-item i {
+            font-size: 20px;
+            color: var(--gold);
+            width: 24px;
+            text-align: center;
+        }
+
+        .about-info-item div {
+            flex: 1;
+        }
+
+        .about-info-item strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .about-info-item span {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* ===== ADVANTAGES ===== */
+        .advantages {
+            background: var(--bg);
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .advantage-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .advantage-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .advantage-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            color: var(--gold);
+            transition: all 0.3s;
+        }
+
+        .advantage-card:hover .advantage-icon {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .advantage-card h4 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .advantage-card p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            background: var(--white);
+        }
+
+        .services-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            border: 1.5px solid var(--beige);
+            background: var(--white);
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: white;
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .services-category-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--beige);
+            color: var(--text);
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+            border-bottom: 1px solid rgba(232, 220, 196, 0.4);
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-item:hover {
+            background: var(--bg);
+            transform: translateX(5px);
+        }
+
+        .service-name {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .service-dots {
+            flex: 1;
+            border-bottom: 1px dotted var(--beige);
+            margin: 0 15px;
+            min-width: 30px;
+        }
+
+        .service-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gold-dark);
+            white-space: nowrap;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            background: var(--bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--beige-light), var(--beige));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item-inner {
+            text-align: center;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+
+        .gallery-item-inner i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .gallery-item-inner p {
+            font-size: 13px;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.8), rgba(184, 150, 12, 0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 30px;
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--beige-light), var(--beige));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-image i {
+            font-size: 80px;
+            color: var(--gold);
+        }
+
+        .modal-info {
+            padding: 25px 30px;
+        }
+
+        .modal-info h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .modal-info p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* ===== BOOKING ===== */
+        .booking {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        }
+
+        .booking .section-title h2 {
+            color: white;
+        }
+
+        .booking .section-title p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .booking-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            color: var(--gold-light);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .form-group select option {
+            background: #333;
+            color: white;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .booking-info {
+            padding: 20px 0;
+        }
+
+        .booking-info h3 {
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .booking-info p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .booking-contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .booking-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .booking-contact-item i {
+            width: 45px;
+            height: 45px;
+            background: rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .booking-contact-item div strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .booking-contact-item div span,
+        .booking-contact-item div a {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+        }
+
+        .booking-contact-item div a:hover {
+            color: var(--gold);
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .social-btn.whatsapp {
+            background: #25D366;
+        }
+
+        .social-btn.telegram {
+            background: #0088cc;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #111111;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 30px 30px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo .logo-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+        }
+
+        .footer-logo .logo-text {
+            font-size: 20px;
+            color: white;
+        }
+
+        .footer-logo .logo-text span {
+            color: var(--gold);
+        }
+
+        .footer-about p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer h4 {
+            font-size: 16px;
+            font-weight: 500;
+            color: white;
+            margin-bottom: 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .footer-contact-item i {
+            color: var(--gold);
+            margin-top: 3px;
+            width: 16px;
+        }
+
+        .footer-contact-item a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-contact-item a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .footer-bottom a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #4CAF50;
+            animation: slideIn 0.4s ease;
+        }
+
+        .notification.show {
+            display: flex;
+        }
+
+        .notification i {
+            font-size: 24px;
+            color: #4CAF50;
+        }
+
+        .notification p {
+            font-size: 14px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100vh;
+                background: white;
+                flex-direction: column;
+                padding: 80px 30px 30px;
+                transition: left 0.4s;
+                box-shadow: 5px 0 30px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                align-items: flex-start;
+            }
+
+            .nav.open {
+                left: 0;
+            }
+
+            .nav a {
+                font-size: 18px;
+                padding: 10px 0;
+            }
+
+            .header-phone {
+                display: none;
+            }
+
+            .header .btn-primary {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-subtitle {
+                font-size: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .services-tabs {
+                gap: 6px;
+            }
+
+            .tab-btn {
+                padding: 8px 16px;
+                font-size: 11px;
+            }
+
+            .social-buttons {
+                flex-direction: column;
+            }
+
+            .booking-form {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-item {
+                padding: 12px 10px;
+            }
+
+            .service-dots {
+                min-width: 15px;
+            }
+        }
+
+        /* Mobile nav overlay */
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            display: none;
+        }
+
+        .nav-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <div class="logo-text">
+                    Синергия красоты
+                    <span>Салон премиум-класса</span>
+                </div>
+            </a>
+
+            <nav class="nav" id="nav">
+                <a href="#about" onclick="closeNav()">О салоне</a>
+                <a href="#services" onclick="closeNav()">Услуги</a>
+                <a href="#gallery" onclick="closeNav()">Галерея</a>
+                <a href="#booking" onclick="closeNav()">Записаться</a>
+            </nav>
+
+            <div class="header-right">
+                <a href="tel:+79859956518" class="header-phone">
+                    <i class="fas fa-phone"></i>
+                    +7 (985) 995-65-18
+                </a>
+                <a href="#booking" class="btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    Записаться
+                </a>
+                <div class="mobile-toggle" id="mobileToggle" onclick="toggleNav()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="nav-overlay" id="navOverlay" onclick="closeNav()"></div>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-decoration hero-decoration-1"></div>
+        <div class="hero-decoration hero-decoration-2"></div>
+        <div class="hero-decoration hero-decoration-3"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                Премиум-сервис в Москве
+            </div>
+            <h1><strong>Синергия красоты</strong> — Ваш салон премиум-класса</h1>
+            <p class="hero-subtitle">Маникюр, педикюр, наращивание ногтей и профессиональный уход от лучших мастеров</p>
+            <p class="hero-address">
+                <i class="fas fa-map-marker-alt"></i>
+                Большая Марфинская ул., 4, корп. 4, Москва
+            </p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary" style="padding: 16px 36px; font-size: 15px;">
+                    <i class="fas fa-sparkles"></i>
+                    Посмотреть услуги
+                </a>
+                <a href="#booking" class="btn-outline">
+                    <i class="fas fa-calendar-alt"></i>
+                    Записаться онлайн
+                </a>
+            </div>
+        </div>
+
+        <a href="#about" class="hero-scroll">
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image fade-in-left">
+                    <div class="about-image-inner">
+                        <i class="fas fa-gem"></i>
+                        <p>Пространство красоты<br>и гармонии</p>
+                    </div>
+                </div>
+                <div class="about-content fade-in-right">
+                    <div class="section-title" style="text-align: left; margin-bottom: 25px;">
+                        <h2 style="font-size: 36px;">О нашем салоне</h2>
+                        <div class="gold-line" style="margin: 15px 0 0;"></div>
+                    </div>
+                    <p>Салон «Синергия красоты» — это место, где каждая деталь продумана для вашего комфорта и безупречного результата. Наши мастера — профессионалы с многолетним опытом, использующие только премиальные материалы и стерильные инструменты.</p>
+                    <p>Мы предлагаем полный спектр услуг по уходу за ногтями: от классического маникюра до сложного парамедицинского педикюра и установки корректирующих скоб.</p>
+                    <div class="about-info">
+                        <div class="about-info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Часы работы</strong>
+                                <span>Ежедневно 10:00–21:00</span>
+                            </div>
+                        </div>
+                        <div class="about-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Адрес</strong>
+                                <span>Большая Марфинская ул., 4, корп. 4, Москва, 127276</span>
+                            </div>
+                        </div>
+                        <div class="about-info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Телефон</strong>
+                                <span>+7 (985) 995-65-18</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="advantages">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Наши преимущества</h2>
+                <p>Почему клиенты выбирают «Синергию красоты»</p>
+                <div class="gold-line"></div>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h4>Опытные мастера</h4>
+                    <p>Наши специалисты проходят регулярные обучения и владеют новейшими техниками</p>
+                </div>
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h4>Премиум материалы</h4>
+                    <p>Работаем только с проверенными брендами: Luxio, IBX, Vitagel и другими</p>
+                </div>
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Стерильность</h4>
+                    <p>Полная стерилизация инструментов и одноразовые расходные материалы</p>
+                </div>
+                <div class="advantage-card fade-in">
+                    <div class="advantage-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Уютная атмосфера</h4>
+                    <p>Расслабьтесь и насладитесь процедурой в комфортной обстановке</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Наши услуги и цены</h2>
+                <p>Полный спектр услуг для красоты и здоровья ваших ногтей</p>
+                <div class="gold-line"></div>
+            </div>
+
+            <div class="services-tabs fade-in">
+                <button class="tab-btn active" onclick="switchTab('manicure')">Маникюр</button>
+                <button class="tab-btn" onclick="switchTab('pedicure')">Педикюр</button>
+                <button class="tab-btn" onclick="switchTab('design')">Дизайн</button>
+                <button class="tab-btn" onclick="switchTab('coating')">Покрытия</button>
+                <button class="tab-btn" onclick="switchTab('repair')">Коррекция</button>
+                <button class="tab-btn" onclick="switchTab('removal')">Снятие и уход</button>
+                <button class="tab-btn" onclick="switchTab('nails')">Наращивание и скобы</button>
+                <button class="tab-btn" onclick="switchTab('special')">Спецуслуги</button>
+            </div>
+
+            <!-- Маникюр -->
+            <div class="tab-content active" id="tab-manicure">
+                <h3 class="services-category-title"><i class="fas fa-hand-sparkles" style="color: var(--gold); margin-right: 10px;"></i>Маникюр</h3>
+                <div class="service-item"><span class="service-name">Маникюр без покрытия</span><span class="service-dots"></span><span class="service-price">1 200 ₽</span></div>
+                <div class="service-item"><span class="service-name">Маникюр детский без покрытия</span><span class="service-dots"></span><span class="service-price">800 ₽</span></div>
+                <div class="service-item"><span class="service-name">Маникюр мужской</span><span class="service-dots"></span><span class="service-price">1 400 ₽</span></div>
+                <div class="service-item"><span class="service-name">Маникюр с покрытием Luxio</span><span class="service-dots"></span><span class="service-price">3 300 ₽</span></div>
+                <div class="service-item"><span class="service-name">Маникюр с покрытием гель-лак + выравнивание</span><span class="service-dots"></span><span class="service-price">2 800 ₽</span></div>
+                <div class="service-item"><span class="service-name">Бразильский маникюр</span><span class="service-dots"></span><span class="service-price">2 000 ₽</span></div>
+            </div>
+
+            <!-- Педикюр -->
+            <div class="tab-content" id="tab-pedicure">
+                <h3 class="services-category-title"><i class="fas fa-shoe-prints" style="color: var(--gold); margin-right: 10px;"></i>Педикюр</h3>
+                <div class="service-item"><span class="service-name">Педикюр без покрытия</span><span class="service-dots"></span><span class="service-price">2 800 ₽</span></div>
+                <div class="service-item"><span class="service-name">Педикюр детский</span><span class="service-dots"></span><span class="service-price">1 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Педикюр мужской</span><span class="service-dots"></span><span class="service-price">3 300 ₽</span></div>
+                <div class="service-item"><span class="service-name">Педикюр с покрытием Luxio</span><span class="service-dots"></span><span class="service-price">4 300 ₽</span></div>
+                <div class="service-item"><span class="service-name">Педикюр с покрытием гель-лак</span><span class="service-dots"></span><span class="service-price">3 800 ₽</span></div>
+                <div class="service-item"><span class="service-name">Бразильский педикюр</span><span class="service-dots"></span><span class="service-price">3 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Кислотный педикюр</span><span class="service-dots"></span><span class="service-price">4 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Парамедицинский педикюр 1 степени</span><span class="service-dots"></span><span class="service-price">5 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Парамедицинский педикюр 2 степени</span><span class="service-dots"></span><span class="service-price">5 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Педикюр экспресс пальцы</span><span class="service-dots"></span><span class="service-price">2 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Педикюр экспресс пятки</span><span class="service-dots"></span><span class="service-price">1 600 ₽</span></div>
+                <div class="service-item"><span class="service-name">Педикюр сложный</span><span class="service-dots"></span><span class="service-price">3 700 ₽</span></div>
+                <div class="service-item"><span class="service-name">Педикюр сложный мужской</span><span class="service-dots"></span><span class="service-price">3 700 ₽</span></div>
+            </div>
+
+            <!-- Дизайн -->
+            <div class="tab-content" id="tab-design">
+                <h3 class="services-category-title"><i class="fas fa-palette" style="color: var(--gold); margin-right: 10px;"></i>Дизайн ногтей</h3>
+                <div class="service-item"><span class="service-name">Дизайн омбре 1 ноготь</span><span class="service-dots"></span><span class="service-price">150 ₽</span></div>
+                <div class="service-item"><span class="service-name">Дизайн омбре 10 ногтей</span><span class="service-dots"></span><span class="service-price">1 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Дизайн простой 1 ноготь</span><span class="service-dots"></span><span class="service-price">50 ₽</span></div>
+                <div class="service-item"><span class="service-name">Дизайн простой 10 ногтей</span><span class="service-dots"></span><span class="service-price">500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Дизайн сложный (2 ногтя)</span><span class="service-dots"></span><span class="service-price">350 ₽</span></div>
+                <div class="service-item"><span class="service-name">Дизайн средний 1 ноготь</span><span class="service-dots"></span><span class="service-price">150 ₽</span></div>
+                <div class="service-item"><span class="service-name">Дизайн средний 10 ногтей</span><span class="service-dots"></span><span class="service-price">1 100 ₽</span></div>
+                <div class="service-item"><span class="service-name">Дизайн стразы весь ноготь</span><span class="service-dots"></span><span class="service-price">500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Дизайн стразы до 6 шт</span><span class="service-dots"></span><span class="service-price">100 ₽</span></div>
+            </div>
+
+            <!-- Покрытия -->
+            <div class="tab-content" id="tab-coating">
+                <h3 class="services-category-title"><i class="fas fa-fill-drip" style="color: var(--gold); margin-right: 10px;"></i>Покрытия и уход</h3>
+                <div class="service-item"><span class="service-name">Покрытие руки Luxio</span><span class="service-dots"></span><span class="service-price">1 800 ₽</span></div>
+                <div class="service-item"><span class="service-name">Покрытие ноги Luxio</span><span class="service-dots"></span><span class="service-price">1 800 ₽</span></div>
+                <div class="service-item"><span class="service-name">Покрытие гель-лак френч</span><span class="service-dots"></span><span class="service-price">1 200 ₽</span></div>
+                <div class="service-item"><span class="service-name">Покрытие гель-лак + выравнивание ноги</span><span class="service-dots"></span><span class="service-price">1 600 ₽</span></div>
+                <div class="service-item"><span class="service-name">Покрытие гель-лак + выравнивание руки</span><span class="service-dots"></span><span class="service-price">1 600 ₽</span></div>
+                <div class="service-item"><span class="service-name">Покрытие кошачий глаз</span><span class="service-dots"></span><span class="service-price">500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Покрытие лак</span><span class="service-dots"></span><span class="service-price">600 ₽</span></div>
+                <div class="service-item"><span class="service-name">IBX</span><span class="service-dots"></span><span class="service-price">1 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Vitagel</span><span class="service-dots"></span><span class="service-price">1 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Лечебное покрытие</span><span class="service-dots"></span><span class="service-price">300 ₽</span></div>
+                <div class="service-item"><span class="service-name">Матовый топ</span><span class="service-dots"></span><span class="service-price">200 ₽</span></div>
+            </div>
+
+            <!-- Коррекция -->
+            <div class="tab-content" id="tab-repair">
+                <h3 class="services-category-title"><i class="fas fa-wrench" style="color: var(--gold); margin-right: 10px;"></i>Коррекция и укрепление</h3>
+                <div class="service-item"><span class="service-name">Ремонт ногтя (до наращивания)</span><span class="service-dots"></span><span class="service-price">450 ₽</span></div>
+                <div class="service-item"><span class="service-name">Укрепление акриловой пудрой 1 ноготь</span><span class="service-dots"></span><span class="service-price">100 ₽</span></div>
+                <div class="service-item"><span class="service-name">Укрепление акриловой пудрой</span><span class="service-dots"></span><span class="service-price">500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Укрепление гелем</span><span class="service-dots"></span><span class="service-price">1 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Укрепление гелем 1 ноготь</span><span class="service-dots"></span><span class="service-price">100 ₽</span></div>
+            </div>
+
+            <!-- Снятие -->
+            <div class="tab-content" id="tab-removal">
+                <h3 class="services-category-title"><i class="fas fa-magic" style="color: var(--gold); margin-right: 10px;"></i>Снятие покрытий и уход</h3>
+                <div class="service-item"><span class="service-name">Снятие гель-лака аппаратом</span><span class="service-dots"></span><span class="service-price">500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Скраб</span><span class="service-dots"></span><span class="service-price">300 ₽</span></div>
+                <div class="service-item"><span class="service-name">Парафинотерапия для ног</span><span class="service-dots"></span><span class="service-price">500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Парафинотерапия для рук</span><span class="service-dots"></span><span class="service-price">400 ₽</span></div>
+            </div>
+
+            <!-- Наращивание и скобы -->
+            <div class="tab-content" id="tab-nails">
+                <h3 class="services-category-title"><i class="fas fa-tools" style="color: var(--gold); margin-right: 10px;"></i>Наращивание и скобы</h3>
+                <div class="service-item"><span class="service-name">Удаление и обработка вросшего ногтя</span><span class="service-dots"></span><span class="service-price">1 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Консультация (причины, состояние, рекомендации)</span><span class="service-dots"></span><span class="service-price">2 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Обработка натоптышей</span><span class="service-dots"></span><span class="service-price">500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Обработка трещин</span><span class="service-dots"></span><span class="service-price">500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Скоба ЗТО</span><span class="service-dots"></span><span class="service-price">5 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Скоба Фрейзера</span><span class="service-dots"></span><span class="service-price">5 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Спец. скоба вторично</span><span class="service-dots"></span><span class="service-price">4 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Спец. скоба первично</span><span class="service-dots"></span><span class="service-price">5 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Тампонада ногтя</span><span class="service-dots"></span><span class="service-price">300 ₽</span></div>
+                <div class="service-item"><span class="service-name">Титановая нить вторично</span><span class="service-dots"></span><span class="service-price">2 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Титановая нить первично</span><span class="service-dots"></span><span class="service-price">3 500 ₽</span></div>
+            </div>
+
+            <!-- Специальные услуги -->
+            <div class="tab-content" id="tab-special">
+                <h3 class="services-category-title"><i class="fas fa-star" style="color: var(--gold); margin-right: 10px;"></i>Специальные услуги</h3>
+                <div class="service-item"><span class="service-name">Удаление и обработка онихолизиса (пустоты)</span><span class="service-dots"></span><span class="service-price">500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Удаление и обработка онихомикоза (грибкового ногтя)</span><span class="service-dots"></span><span class="service-price">1 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Удаление и обработка вросшего ногтя сложного</span><span class="service-dots"></span><span class="service-price">2 500 ₽</span></div>
+                <div class="service-item"><span class="service-name">Удаление мозоли</span><span class="service-dots"></span><span class="service-price">300 ₽</span></div>
+                <div class="service-item"><span class="service-name">Удаление бородавки</span><span class="service-dots"></span><span class="service-price">2 000 ₽</span></div>
+                <div class="service-item"><span class="service-name">Массаж ног</span><span class="service-dots"></span><span class="service-price">800 ₽</span></div>
+                <div class="service-item"><span class="service-name">SPA-уход «Бразилия»</span><span class="service-dots"></span><span class="service-price">800 ₽</span></div>
+                <div class="service-item"><span class="service-name">Массаж рук</span><span class="service-dots"></span><span class="service-price">600 ₽</span></div>
+                <div class="service-item"><span class="service-name">Пилинг</span><span class="service-dots"></span><span class="service-price">700 ₽</span></div>
+                <div class="service-item"><span class="service-name">Исправление деформации вросших ногтей</span><span class="service-dots"></span><span class="service-price">2 000 ₽</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Галерея работ</h2>
+                <p>Результаты работы наших мастеров</p>
+                <div class="gold-line"></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in" onclick="openModal('Классический маникюр', 'Элегантное покрытие в нежных тонах')">
+                    <div class="gallery-item-inner">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <p>Классический маникюр</p>
+                    </div>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in" onclick="openModal('Френч дизайн', 'Классический французский маникюр')">
+                    <div class="gallery-item-inner">
+                        <i class="fas fa-paint-brush"></i>
+                        <p>Френч дизайн</p>
+                    </div>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in" onclick="openModal('Дизайн со стразами', 'Праздничный дизайн с инкрустацией')">
+                    <div class="gallery-item-inner">
+                        <i class="fas fa-gem"></i>
+                        <p>Дизайн со стразами</p>
+                    </div>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in" onclick="openModal('Омбре', 'Плавный переход цвета')">
+                    <div class="gallery-item-inner">
+                        <i class="fas fa-palette"></i>
+                        <p>Омбре</p>
+                    </div>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in" onclick="openModal('Педикюр', 'Профессиональный аппаратный педикюр')">
+                    <div class="gallery-item-inner">
+                        <i class="fas fa-spa"></i>
+                        <p>Педикюр</p>
+                    </div>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in" onclick="openModal('Нейл-арт', 'Авторский художественный дизайн')">
+                    <div class="gallery-item-inner">
+                        <i class="fas fa-star"></i>
+                        <p>Нейл-арт</p>
+                    </div>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in" onclick="openModal('Кошачий глаз', 'Магнитный дизайн с эффектом блика')">
+                    <div class="gallery-item-inner">
+                        <i class="fas fa-eye"></i>
+                        <p>Кошачий глаз</p>
+                    </div>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in" onclick="openModal('Укрепление ногтей', 'Процедура укрепления гелем')">
+                    <div class="gallery-item-inner">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>Укрепление ногтей</p>
+                    </div>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in" onclick="openModal('SPA-уход', 'Комплексный уход за руками')">
+                    <div class="gallery-item-inner">
+                        <i class="fas fa-heart"></i>
+                        <p>SPA-уход</p>
+                    </div>
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModalBtn()"><i class="fas fa-times"></i></button>
+            <div class="modal-image">
+                <i class="fas fa-camera" id="modalIcon"></i>
+            </div>
+            <div class="modal-info">
+                <h3 id="modalTitle">Заголовок</h3>
+                <p id="modalDesc">Описание</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Запись онлайн</h2>
+                <p>Выберите удобное время и запишитесь прямо сейчас</p>
+                <div class="gold-line"></div>
+            </div>
+            <div class="booking-grid">
+                <div class="booking-form fade-in-left">
+                    <form id="bookingForm" onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label>Ваше имя</label>
+                            <input type="text" placeholder="Введите ваше имя" required id="formName">
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="tel" placeholder="+7 (___) ___-__-__" required id="formPhone">
+                        </div>
+                        <div class="form-group">
+                            <label>Услуга</label>
+                            <select required id="formService">
+                                <option value="">Выберите услугу</option>
+                                <optgroup label="Маникюр">
+                                    <option>Маникюр без покрытия — 1 200 ₽</option>
+                                    <option>Маникюр детский без покрытия — 800 ₽</option>
+                                    <option>Маникюр мужской — 1 400 ₽</option>
+                                    <option>Маникюр с покрытием Luxio — 3 300 ₽</option>
+                                    <option>Маникюр с покрытием гель-лак + выравнивание — 2 800 ₽</option>
+                                    <option>Бразильский маникюр — 2 000 ₽</option>
+                                </optgroup>
+                                <optgroup label="Педикюр">
+                                    <option>Педикюр без покрытия — 2 800 ₽</option>
+                                    <option>Педикюр детский — 1 500 ₽</option>
+                                    <option>Педикюр мужской — 3 300 ₽</option>
+                                    <option>Педикюр с покрытием Luxio — 4 300 ₽</option>
+                                    <option>Педикюр с покрытием гель-лак — 3 800 ₽</option>
+                                    <option>Бразильский педикюр — 3 500 ₽</option>
+                                    <option>Кислотный педикюр — 4 000 ₽</option>
+                                    <option>Парамедицинский педикюр 1 ст. — 5 000 ₽</option>
+                                    <option>Парамедицинский педикюр 2 ст. — 5 500 ₽</option>
+                                </optgroup>
+                                <optgroup label="Дизайн ногтей">
+                                    <option>Дизайн омбре 10 ногтей — 1 000 ₽</option>
+                                    <option>Дизайн простой 10 ногтей — 500 ₽</option>
+                                    <option>Дизайн средний 10 ногтей — 1 100 ₽</option>
+                                    <option>Дизайн стразы весь ноготь — 500 ₽</option>
+                                </optgroup>
+                                <optgroup label="Покрытия">
+                                    <option>Покрытие руки Luxio — 1 800 ₽</option>
+                                    <option>Покрытие ноги Luxio — 1 800 ₽</option>
+                                    <option>Покрытие гель-лак френч — 1 200 ₽</option>
+                                    <option>IBX — 1 000 ₽</option>
+                                    <option>Vitagel — 1 000 ₽</option>
+                                </optgroup>
+                                <optgroup label="Укрепление">
+                                    <option>Укрепление акриловой пудрой — 500 ₽</option>
+                                    <option>Укрепление гелем — 1 000 ₽</option>
+                                </optgroup>
+                                <optgroup label="Специальные услуги">
+                                    <option>Скоба ЗТО — 5 000 ₽</option>
+                                    <option>Скоба Фрейзера — 5 500 ₽</option>
+                                    <option>Массаж ног — 800 ₽</option>
+                                    <option>SPA-уход «Бразилия» — 800 ₽</option>
+                                    <option>Пилинг — 700 ₽</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Дата</label>
+                                <input type="date" required id="formDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Время</label>
+                                <input type="time" required id="formTime" min="10:00" max="21:00">
+                            </div>
+                        </div>
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-calendar-check"></i> Записаться
+                        </button>
+                    </form>
+                </div>
+                <div class="booking-info fade-in-right">
+                    <h3>Свяжитесь с нами</h3>
+                    <p>Вы также можете связаться с нами по телефону или через мессенджеры. Мы ответим на все ваши вопросы и поможем подобрать оптимальную процедуру.</p>
+                    <div class="booking-contacts">
+                        <div class="booking-contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Телефон</strong>
+                                <a href="tel:+79859956518">+7 (985) 995-65-18</a>
+                            </div>
+                        </div>
+                        <div class="booking-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Адрес</strong>
+                                <span>Большая Марфинская ул., 4, корп. 4, Москва</span>
+                            </div>
+                        </div>
+                        <div class="booking-contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Часы работы</strong>
+                                <span>Ежедневно 10:00–21:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-buttons">
+                        <a href="https://wa.me/79859956518" target="_blank" class="social-btn whatsapp">
+                            <i class="fab fa-whatsapp" style="font-size: 20px;"></i>
+                            WhatsApp
+                        </a>
+                        <a href="https://t.me/+79859956518" target="_blank" class="social-btn telegram">
+                            <i class="fab fa-telegram-plane" style="font-size: 20px;"></i>
+                            Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="logo-text">
+                        Синергия красоты
+                        <span>Салон премиум-класса</span>
+                    </div>
+                </div>
+                <p>Салон «Синергия красоты» — ваш надёжный партнёр в мире красоты. Мы заботимся о каждом клиенте и гарантируем безупречный результат.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="VK"><i class="fab fa-vk"></i></a>
+                    <a href="https://wa.me/79859956518" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://t.me/+79859956518" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">О салоне</a></li>
+                    <li><a href="#services">Услуги и цены</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#booking">Запись онлайн</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Услуги</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Маникюр</a></li>
+                    <li><a href="#services">Педикюр</a></li>
+                    <li><a href="#services">Дизайн ногтей</a></li>
+                    <li><a href="#services">Покрытия</a></li>
+                    <li><a href="#services">Скобы и коррекция</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <div class="footer-contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Большая Марфинская ул., 4, корп. 4, Москва, 127276</span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <a href="tel:+79859956518">+7 (985) 995-65-18</a>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Ежедневно 10:00–21:00</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 Синергия красоты. Все права защищены.</span>
+            <span>Сделано с <i class="fas fa-heart" style="color: var(--gold); font-size: 11px;"></i> для наших клиентов</span>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <p>Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.</p>
+    </div>
+
+    <script>
+        // Sticky Header
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Back to top button
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 500) {
+                btn.classList.add('visible');
+            } else {
+                btn.classList.remove('visible');
+            }
+        });
+
+        // Mobile Navigation
+        function toggleNav() {
+            const nav = document.getElementById('nav');
+            const toggle = document.getElementById('mobileToggle');
+            const overlay = document.getElementById('navOverlay');
+            nav.classList.toggle('open');
+            toggle.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+        }
+
+        function closeNav() {
+            const nav = document.getElementById('nav');
+            const toggle = document.getElementById('mobileToggle');
+            const overlay = document.getElementById('navOverlay');
+            nav.classList.remove('open');
+            toggle.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Service Tabs
+        function switchTab(tabName) {
+            // Remove all active states
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Activate clicked tab
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        // Gallery Modal
+        function openModal(title, desc) {
+            const modal = document.getElementById('modalOverlay');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = desc;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            if (e.target === document.getElementById('modalOverlay')) {
+                document.getElementById('modalOverlay').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeModalBtn() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModalBtn();
+            }
+        });
+
+        // Form Submission
+        function submitForm(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('formName').value.trim();
+            const phone = document.getElementById('formPhone').value.trim();
+            const service = document.getElementById('formService').value;
+            const date = document.getElementById('formDate').value;
+            const time = document.getElementById('formTime').value;
+
+            if (!name || !phone || !service || !date || !time) {
+                alert('Пожалуйста, заполните все поля');
+                return;
+            }
+
+            // Phone validation
+            const phoneRegex = /^[\+]?[\d\s\-\(\)]{10,}$/;
+            if (!phoneRegex.test(phone)) {
+                alert('Пожалуйста, введите корректный номер телефона');
+                return;
+            }
+
+            // Show notification
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+
+            // Reset form
+            document.getElementById('bookingForm').reset();
+
+            // Hide notification after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('formDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Phone input mask (simple)
+        document.getElementById('formPhone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value[0] === '7' || value[0] === '8') {
+                    let formatted = '+7';
+                    if (value.length > 1) formatted += ' (' + value.substring(1, 4);
+                    if (value.length > 4) formatted += ') ' + value.substring(4, 7);
+                    if (value.length > 7) formatted += '-' + value.substring(7, 9);
+                    if (value.length > 9) formatted += '-' + value.substring(9, 11);
+                    e.target.value = formatted;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+```
